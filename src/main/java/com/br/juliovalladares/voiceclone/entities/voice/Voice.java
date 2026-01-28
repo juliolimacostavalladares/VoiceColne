@@ -38,12 +38,4 @@ public class Voice {
         this.tone = tone;
         this.language = language;
     }
-
-    public void changeTone(Tone tone) {
-        this.tone = tone;
-    }
-
-    public void changeLanguages(Language language) {
-        this.language = language;
-    }
 }
