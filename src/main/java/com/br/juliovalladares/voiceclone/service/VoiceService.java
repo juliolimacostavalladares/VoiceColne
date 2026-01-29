@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -19,19 +18,18 @@ public class VoiceService {
         this.repository = repository;
     }
     @Transactional
-    public Voice create(String name, Tone tone, Language language) {
+    public void create(String name, Tone tone, Language language) {
         Voice voice = new Voice(name, tone, language);
-        return repository.save(voice);
+        repository.save(voice);
     }
 
     @Transactional
-    public Optional<Voice> get(UUID voiceId) {
-        return repository.findById(voiceId);
+    public Voice get(UUID voiceId) {
+        return repository.findById(voiceId).orElseThrow(() -> new RuntimeException("Voice not found for: " + voiceId));
     }
 
     @Transactional
-    public List<Voice> list(List<Voice> voices) {
+    public List<Voice> list() {
         return repository.findAll();
     }
-
 }
